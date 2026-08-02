@@ -7,8 +7,13 @@
 /images/*
   Cache-Control: public, max-age=31536000, immutable
 
+# These two filenames never change, so a cached copy can't be
+# distinguished from a fresh one by URL alone (no build step here,
+# hence no content hashes). no-cache keeps the copy but revalidates
+# on each request, so a deploy goes live immediately and unchanged
+# files still cost only a 304.
 /styles.css
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, no-cache
 
 /main.js
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, no-cache
