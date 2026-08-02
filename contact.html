@@ -84,8 +84,12 @@
             2. Replace with a simple mailto: link.
             Update the action attribute below with your endpoint.
           -->
-          <form class="form" action="#" method="post" novalidate>
+          <form class="form" action="https://formspree.io/f/mzdnnbyr" method="POST" novalidate>
             <p class="form-legend"><span class="req">*</span> indicates a required field</p>
+            <!-- Honeypot: hidden from people, tempting to bots. Formspree
+                 silently discards any submission that fills this in. -->
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"
+                   aria-hidden="true" style="position:absolute; left:-9999px;" />
             <div class="field">
               <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
               <input type="text" id="name" name="name" placeholder="Your full name"

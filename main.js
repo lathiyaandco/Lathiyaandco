@@ -198,12 +198,90 @@
       return;
     }
 
-    // Passes validation. No backend is wired yet.
-    if (statusEl) {
-      statusEl.textContent =
-        "Thank you. This form is not yet connected to a mailbox. Please email info@lathiyaandco.com in the meantime.";
-      statusEl.className = "form-status is-success";
-    }
-    // form.submit(); // enable once action endpoint is configured
+    submitToFormspree();
   });
+
+  /* ---------- Submission (Formspree, via fetch) ----------
+     Posted in the background so the visitor stays on the page and
+     keeps the inline error/status styling above. The form's action
+     attribute holds the endpoint, so if this script ever fails to
+     load the browser still submits it the ordinary way. */
+  function submitToFormspree() {
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var originalLabel = submitBtn ? submitBtn.textContent : "";
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending…";
+    }
+    if (statusEl) {
+      statusEl.textContent = "Sending your message…";
+      statusEl.className = "form-status";
+    }
+
+    function restoreButton() {
+      if (!submitBtn) return;
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalLabel;
+    }
+
+    function fail(msg) {
+      restoreButton();
+      if (statusEl) {
+        statusEl.textContent = msg;
+        statusEl.className = "form-status is-error";
+      }
+    }
+
+    // Give the notification email a subject worth reading in an inbox,
+    // rather than every enquiry arriving under an identical heading.
+    var payload = new FormData(form);
+    var chosen = form.elements["subject"] ? form.elements["subject"].value : "";
+    var who = form.elements["name"] ? form.elements["name"].value.trim() : "";
+    payload.set(
+      "_subject",
+      "Website enquiry" +
+        (chosen ? " — " + chosen : "") +
+        (who ? " (" + who + ")" : "")
+    );
+
+    fetch(form.action, {
+      method: "POST",
+      body: payload,
+      headers: { Accept: "application/json" }
+    })
+      .then(function (res) {
+        return res.json().then(function (data) {
+          return { ok: res.ok, data: data };
+        });
+      })
+      .then(function (result) {
+        if (result.ok) {
+          form.reset();
+          restoreButton();
+          if (statusEl) {
+            statusEl.textContent =
+              "Thank you. Your message has been sent — we'll reply within one working day.";
+            statusEl.className = "form-status is-success";
+          }
+          return;
+        }
+        // Formspree returns { errors: [{ field, message }] } on rejection.
+        var errors = (result.data && result.data.errors) || [];
+        errors.forEach(function (err) {
+          var el = err.field && form.elements[err.field];
+          if (el) setError(el, err.message);
+        });
+        fail(
+          errors.length
+            ? "Please correct the highlighted fields."
+            : "Sorry, your message could not be sent. Please email us instead."
+        );
+      })
+      .catch(function () {
+        fail(
+          "Sorry, your message could not be sent. Please check your connection, or email us instead."
+        );
+      });
+  }
 })();
