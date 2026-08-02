@@ -5,9 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact | Lathiya & Co, Chartered Accountants</title>
   <meta name="description" content="Contact details for Lathiya & Co, Chartered Accountants, Amravati." />
+  <link rel="canonical" href="https://lathiyaandco.com/contact" />
+
+  <!-- Open Graph / Twitter: controls the preview card when a link is
+       shared on WhatsApp, LinkedIn or X, and gives AI crawlers a clean
+       title/description pair to attribute the page by. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lathiya &amp; Co" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content="Contact | Lathiya & Co, Chartered Accountants" />
+  <meta property="og:description" content="Contact details for Lathiya & Co, Chartered Accountants, Amravati." />
+  <meta property="og:url" content="https://lathiyaandco.com/contact" />
+  <meta property="og:image" content="https://lathiyaandco.com/images/contact-hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Contact | Lathiya & Co, Chartered Accountants" />
+  <meta name="twitter:description" content="Contact details for Lathiya & Co, Chartered Accountants, Amravati." />
+  <meta name="twitter:image" content="https://lathiyaandco.com/images/contact-hero.jpg" />
   <!-- Preload the hero image (LCP element) so it starts downloading early. -->
-  <link rel="preload" as="image" href="images/contact-hero.jpg" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="preload" as="image" href="/images/contact-hero.jpg" />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <header class="site-header">
@@ -78,11 +94,10 @@
           <span class="eyebrow">Send a message</span>
           <h2>Enquiry form</h2>
           <!--
-            NOTE: This form is not wired to a backend. Validation runs client-side
-            (see main.js). To make it actually send, either:
-            1. Point action to a form service (e.g. Formspree) and set method="POST".
-            2. Replace with a simple mailto: link.
-            Update the action attribute below with your endpoint.
+            Submits to Formspree. Validation runs client-side (see main.js),
+            which also posts the form via fetch so the visitor stays on the
+            page; the action attribute below is the fallback if that script
+            fails to load.
           -->
           <form class="form" action="https://formspree.io/f/mzdnnbyr" method="POST" novalidate>
             <p class="form-legend"><span class="req">*</span> indicates a required field</p>
@@ -200,6 +215,6 @@
     </div>
   </footer>
 
-  <script src="main.js"></script>
+  <script src="/main.js"></script>
 </body>
 </html>

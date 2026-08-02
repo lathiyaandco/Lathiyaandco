@@ -5,9 +5,88 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lathiya & Co | Chartered Accountants</title>
   <meta name="description" content="Lathiya & Co, Chartered Accountants. Income tax return filing, GST, accounting, audit and advisory services." />
+  <link rel="canonical" href="https://lathiyaandco.com/" />
+
+  <!-- Open Graph / Twitter: controls the preview card when a link is
+       shared on WhatsApp, LinkedIn or X, and gives AI crawlers a clean
+       title/description pair to attribute the page by. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lathiya &amp; Co" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content="Lathiya & Co | Chartered Accountants" />
+  <meta property="og:description" content="Lathiya & Co, Chartered Accountants. Income tax return filing, GST, accounting, audit and advisory services." />
+  <meta property="og:url" content="https://lathiyaandco.com/" />
+  <meta property="og:image" content="https://lathiyaandco.com/images/hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lathiya & Co | Chartered Accountants" />
+  <meta name="twitter:description" content="Lathiya & Co, Chartered Accountants. Income tax return filing, GST, accounting, audit and advisory services." />
+  <meta name="twitter:image" content="https://lathiyaandco.com/images/hero.jpg" />
   <!-- Preload the hero image (LCP element) so it starts downloading early. -->
-  <link rel="preload" as="image" href="images/hero.jpg" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="preload" as="image" href="/images/hero.jpg" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <!-- Structured data. Gives search and AI assistants the firm's identity,
+       location, hours and services as facts rather than prose to infer. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AccountingService",
+    "@id": "https://lathiyaandco.com/#organization",
+    "name": "Lathiya & Co",
+    "alternateName": "Lathiya and Co, Chartered Accountants",
+    "description": "Firm of Chartered Accountants in Amravati, Maharashtra, offering income tax return filing, GST, accounting, audit, company law and advisory services.",
+    "url": "https://lathiyaandco.com/",
+    "telephone": "+91-98230-58111",
+    "email": "info@lathiyaandco.com",
+    "image": "https://lathiyaandco.com/images/hero.jpg",
+    "priceRange": "$$",
+    "identifier": "ICAI Firm Registration No. 120228W",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Monalisa Complex, Badnera Road",
+      "addressLocality": "Amravati",
+      "addressRegion": "Maharashtra",
+      "postalCode": "444601",
+      "addressCountry": "IN"
+    },
+    "areaServed": {
+      "@type": "AdministrativeArea",
+      "name": "Amravati, Maharashtra, India"
+    },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "11:00",
+      "closes": "18:00"
+    }],
+    "member": [
+      {
+        "@type": "Person",
+        "name": "CA Chirag Lathiya",
+        "jobTitle": "Chartered Accountant",
+        "identifier": "ICAI Membership No. 614637"
+      },
+      {
+        "@type": "Person",
+        "name": "CA Niraj Harshad Lathiya",
+        "jobTitle": "Chartered Accountant",
+        "identifier": "ICAI Membership No. 103930"
+      }
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Professional services",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Income tax return filing", "url": "https://lathiyaandco.com/services#income-tax" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "GST registration and returns", "url": "https://lathiyaandco.com/services#gst" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Accounting and bookkeeping", "url": "https://lathiyaandco.com/services#accounting" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tax audit", "url": "https://lathiyaandco.com/services#audit" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Company and ROC compliance", "url": "https://lathiyaandco.com/services#company-roc" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Advisory and tax planning", "url": "https://lathiyaandco.com/services#advisory" } }
+      ]
+    }
+  }
+  </script>
 </head>
 <body>
   <!-- Header -->
@@ -170,6 +249,6 @@
     </div>
   </footer>
 
-  <script src="main.js"></script>
+  <script src="/main.js"></script>
 </body>
 </html>
