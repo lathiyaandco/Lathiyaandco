@@ -241,7 +241,7 @@
     payload.set(
       "_subject",
       "Website enquiry" +
-        (chosen ? " — " + chosen : "") +
+        (chosen ? ": " + chosen : "") +
         (who ? " (" + who + ")" : "")
     );
 
@@ -261,7 +261,7 @@
           restoreButton();
           if (statusEl) {
             statusEl.textContent =
-              "Thank you. Your message has been sent — we'll reply within one working day.";
+              "Thank you. Your message has been sent. We'll reply within one working day.";
             statusEl.className = "form-status is-success";
           }
           return;
