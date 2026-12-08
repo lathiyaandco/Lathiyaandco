@@ -18,10 +18,10 @@ npm run preview   # serves dist/ on http://localhost:3000
 npm run studio    # Sanity studio on http://localhost:3333 (npm install in studio/ first)
 ```
 
-Cloudflare Pages (project `lathiyaandco`) is connected to this repository and
-builds it itself, the same as taxclaim.co and nearbytax.com: build command
-`npm run build`, output `dist`, production branch `main`. GitHub Actions only
-deploys the Sanity studio (`.github/workflows/deploy-studio.yml`).
+Pushing to `main` builds `dist/` in GitHub Actions and uploads it to the
+Cloudflare Pages project `lathiyaandco` (Direct Upload, no Git connection)
+through `.github/workflows/deploy.yml`. `.github/workflows/deploy-studio.yml`
+deploys the Sanity studio.
 
 ## Configuration: never in the repo
 
@@ -29,13 +29,11 @@ No project IDs, app IDs or other account details are committed. They live in:
 
 - `.env` (site build) and `studio/.env` (studio), both gitignored. Copy the
   matching `.env.example` and fill in the values from sanity.io/manage.
-- Cloudflare > the `lathiyaandco` Pages project > Settings > Variables and
-  secrets, for the site build: `SANITY_PROJECT_ID`, `SANITY_DATASET`
-- GitHub > Settings > Secrets and variables > Actions, for the studio deploy:
+- GitHub > Settings > Secrets and variables > Actions, for both workflows:
   - Variables: `SANITY_PROJECT_ID`, `SANITY_DATASET` (`production`),
     `SANITY_STUDIO_HOST`, `SANITY_STUDIO_APP_ID`
-  - Secret: `SANITY_AUTH_TOKEN` (Deploy Studio role, from the Sanity project's
-    API > Tokens)
+  - Secrets: `SANITY_AUTH_TOKEN` (Deploy Studio role, from the Sanity project's
+    API > Tokens), `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`
 
 Without `SANITY_PROJECT_ID` the build skips Sanity and the site deploys exactly
 as before.
@@ -50,8 +48,19 @@ them there before the first article.
 
 ## A publish deploys itself
 
-Same as Nearby Tax: the Cloudflare deploy hook `sanity-publish` (branch `main`)
-is called by the Sanity webhook **Rebuild lathiyaandco.com** on create, update
-and delete of published articles (filter `_type == "post"`, drafts off). The
-hook URL is a secret: anyone with it can trigger builds. A publish is live in
-about a minute.
+The Pages project is Direct Upload, so Cloudflare has no deploy hook to call.
+The Sanity webhook calls GitHub instead, which runs the deploy workflow:
+
+1. A GitHub fine-grained token, created while signed in as **lathiyaandco**,
+   for repository `lathiyaandco/Lathiyaandco` only, permission **Contents:
+   Read and write**. Treat it as a secret.
+2. Sanity > project > API > **Webhooks**: **Rebuild lathiyaandco.com**
+   - URL: `https://api.github.com/repos/lathiyaandco/Lathiyaandco/dispatches`
+   - Dataset `production`; trigger on Create, Update, Delete
+   - Filter: `_type == "post"`
+   - Projection: `{"event_type": "sanity-publish"}`
+   - HTTP method POST; headers `Authorization: Bearer <the token>` and
+     `Accept: application/vnd.github+json`
+   - Drafts: off (only publishes trigger it)
+
+Each publish then runs the deploy workflow, about a minute end to end.
