@@ -1,0 +1,44 @@
+# Redeploys the Sanity studio to https://lathiyaandco.sanity.studio whenever a
+# push to main changes the studio.
+#
+# Needs the repository secret SANITY_AUTH_TOKEN: a token with the Deploy Studio
+# role, from sanity.io/manage > the Lathiya & Co project > API > Tokens,
+# and the repository variables SANITY_PROJECT_ID, SANITY_DATASET,
+# SANITY_STUDIO_HOST and SANITY_STUDIO_APP_ID (Settings > Secrets and
+# variables > Actions > Variables).
+name: Deploy studio
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'studio/**'
+      - '.github/workflows/deploy-studio.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-studio
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+
+      - run: npm install
+      - run: npm run typecheck
+      - run: npx sanity deploy --yes
+        env:
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
+          SANITY_STUDIO_PROJECT_ID: ${{ vars.SANITY_PROJECT_ID }}
+          SANITY_STUDIO_DATASET: ${{ vars.SANITY_DATASET }}
+          SANITY_STUDIO_HOST: ${{ vars.SANITY_STUDIO_HOST }}
+          SANITY_STUDIO_APP_ID: ${{ vars.SANITY_STUDIO_APP_ID }}
