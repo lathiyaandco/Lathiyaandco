@@ -44,7 +44,7 @@ export const CATEGORIES = {
 const QUERY = `*[_type == "post" && defined(slug.current)] | order(publishDate desc) {
   "slug": slug.current, title, description, category, publishDate, updatedDate,
   tldr, quickAnswer, body, faqs,
-  "author": author->{ _id, name, credential, linkedin, bio, focus },
+  "author": author->{ _id, name, credential, linkedin, bio },
   "reviewer": reviewer->{ _id, name, credential, linkedin },
   "hero": heroImage{ alt, caption, "url": asset->url,
     "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height }
@@ -173,7 +173,9 @@ function card(p, minutes) {
 
 function person(role, who) {
   const name = who.linkedin
-    ? `<a class="byline-name" href="${esc(who.linkedin)}" rel="noopener" target="_blank">${esc(who.name)}</a>`
+    ? who.linkedin.startsWith('/')
+      ? `<a class="byline-name" href="${esc(who.linkedin)}">${esc(who.name)}</a>`
+      : `<a class="byline-name" href="${esc(who.linkedin)}" rel="noopener" target="_blank">${esc(who.name)}</a>`
     : `<span class="byline-name">${esc(who.name)}</span>`;
   return `
           <div class="byline-person">
@@ -183,19 +185,16 @@ function person(role, who) {
           </div>`;
 }
 
-const LINKEDIN_ICON = '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>';
-
-// The "About the author" box. Always shown: name, credential and LinkedIn
-// carry the article's authorship even when no bio has been written yet.
-function authorCard(author, reviewer) {
+// The "About the author" box, as the hand-written article had it.
+function authorCard(author) {
   return `
-      <aside class="author-card" aria-label="About the author">
+      <aside class="author-card">
         <div class="author-card-body">
-          <span class="author-card-label">About the author</span>
+          <span class="byline-label">About the author</span>
           <h3>${esc(author.name)}</h3>
-${author.credential ? `          <p class="author-card-cred">${esc(author.credential)}</p>\n` : ''}${author.focus ? `          <p class="author-card-focus">Writes about ${esc(author.focus)}</p>\n` : ''}${author.bio ? `          <p class="author-card-bio">${esc(author.bio)}</p>\n` : ''}          <div class="author-card-foot">
-${author.linkedin ? `            <a class="author-card-link" href="${esc(author.linkedin)}" rel="noopener" target="_blank">${LINKEDIN_ICON}<span>Follow on LinkedIn</span></a>\n` : ''}${reviewer ? `            <span class="author-card-review">Reviewed by <strong>${esc(reviewer.name)}</strong>${reviewer.credential ? `, ${esc(reviewer.credential)}` : ''}</span>\n` : ''}          </div>
-        </div>
+${author.credential ? `          <p class="author-card-cred">${esc(author.credential)}</p>
+` : ''}${author.bio ? `          <p>${esc(author.bio)}</p>
+` : ''}        </div>
       </aside>
 `;
 }
@@ -204,7 +203,7 @@ const ldPerson = (who) => ({
   '@type': 'Person',
   name: who.name,
   ...(who.credential && { description: who.credential }),
-  ...(who.linkedin && { sameAs: [who.linkedin] }),
+  ...(who.linkedin && { [who.linkedin.startsWith('/') ? 'url' : 'sameAs']: who.linkedin.startsWith('/') ? `${SITE}${who.linkedin}` : [who.linkedin] }),
 });
 
 function articlePage(p, body, minutes, related, chrome) {
@@ -339,7 +338,7 @@ ${faqs.length ? `
         <h2>Frequently asked questions</h2>
 ${faqs.map((f) => `        <details>\n          <summary>${esc(f.question)}</summary>\n          <p>${esc(f.answer)}</p>\n        </details>`).join('\n')}
       </section>
-` : ''}${authorCard(author, reviewer)}
+` : ''}${authorCard(author)}
       </div>
 ${related.length ? `
       <section class="related">

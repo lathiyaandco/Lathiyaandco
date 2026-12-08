@@ -26,18 +26,10 @@ export default defineType({
     }),
     defineField({
       name: 'linkedin',
-      title: 'LinkedIn URL',
+      title: 'Profile link',
       type: 'url',
-      description: 'The byline name links here. Leave empty for no link.',
-      validation: (Rule) => Rule.uri({ scheme: ['https'] }),
-    }),
-    defineField({
-      name: 'focus',
-      title: 'Writes about',
-      type: 'string',
-      description:
-        'Completes "Writes about ...", e.g. "income tax for salaried people, NRIs and residents with foreign income". Subjects only, no claims of expertise.',
-      validation: (Rule) => Rule.max(120),
+      description: 'The byline name links here: a LinkedIn URL, or a page on this site such as /about. Leave empty for no link.',
+      validation: (Rule) => Rule.uri({ scheme: ['https'], allowRelative: true }),
     }),
     defineField({
       name: 'bio',

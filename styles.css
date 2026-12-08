@@ -1520,14 +1520,6 @@ a:hover {
   margin: 3rem 0;
 }
 
-.author-card-label {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--slate-400);
-}
-
 .author-card h3 {
   margin: 0.3rem 0 0.2rem;
 }
@@ -1538,44 +1530,10 @@ a:hover {
   margin-bottom: 0.8rem;
 }
 
-.author-card-focus {
-  font-weight: 600;
-  color: var(--ink);
-  margin-bottom: 0.6rem;
-}
-
-.author-card-bio {
-  color: var(--ink-soft);
+.author-card p:last-child {
+  margin-bottom: 0;
   max-width: none;
-  margin-bottom: 0.9rem;
 }
-
-.author-card-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.5rem;
-  font-size: 0.88rem;
-}
-
-.author-card-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-weight: 600;
-  color: var(--navy-700);
-}
-
-.author-card-link svg { color: #0a66c2; }
-
-.author-card-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.author-card-review { color: var(--slate-400); }
-
-.author-card-review strong { color: var(--ink); font-weight: 600; }
 
 /* Related articles */
 .related {
