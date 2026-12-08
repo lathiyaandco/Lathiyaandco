@@ -129,12 +129,8 @@ export function renderBody(blocks = []) {
       if (!head) continue;
       const cap = b.caption ? `<caption>${esc(b.caption)}</caption>` : '';
       const th = head.map((c) => `<th scope="col">${esc(c)}</th>`).join('');
-      const tr = rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('
-');
-      out.push(`<div class="table-wrap"><table>${cap}<thead><tr>${th}</tr></thead>
-<tbody>
-${tr}
-</tbody></table></div>`);
+      const tr = rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+      out.push(`<div class="table-wrap"><table>${cap}<thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table></div>`);
       continue;
     }
     if (b._type !== 'block') continue;
