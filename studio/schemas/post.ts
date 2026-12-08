@@ -127,6 +127,39 @@ export default defineType({
             ],
           },
         }),
+        defineArrayMember({
+          type: 'object',
+          name: 'table',
+          title: 'Table',
+          fields: [
+            defineField({
+              name: 'rows',
+              title: 'Rows',
+              type: 'array',
+              description: 'The first row is the header.',
+              of: [
+                defineArrayMember({
+                  type: 'object',
+                  name: 'row',
+                  fields: [defineField({ name: 'cells', title: 'Cells', type: 'array', of: [{ type: 'string' }] })],
+                  preview: {
+                    select: { cells: 'cells' },
+                    prepare: ({ cells }) => ({ title: (cells ?? []).join(' | ') }),
+                  },
+                }),
+              ],
+              validation: (Rule) => Rule.required().min(2),
+            }),
+            defineField({ name: 'caption', title: 'Caption', type: 'string' }),
+          ],
+          preview: {
+            select: { rows: 'rows', caption: 'caption' },
+            prepare: ({ rows, caption }) => ({
+              title: caption || (rows?.[0]?.cells ?? []).join(' | ') || 'Table',
+              subtitle: `Table, ${rows?.length ?? 0} rows`,
+            }),
+          },
+        }),
       ],
       validation: (Rule) => Rule.required(),
     }),

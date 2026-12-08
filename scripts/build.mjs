@@ -123,6 +123,20 @@ export function renderBody(blocks = []) {
   const closeLists = (n) => { while (lists.length > n) out.push(`</li>\n</${lists.pop()}>`); };
 
   for (const b of blocks) {
+    if (b._type === 'table') {
+      closeLists(0);
+      const [head, ...rows] = (b.rows ?? []).map((r) => r.cells ?? []);
+      if (!head) continue;
+      const cap = b.caption ? `<caption>${esc(b.caption)}</caption>` : '';
+      const th = head.map((c) => `<th scope="col">${esc(c)}</th>`).join('');
+      const tr = rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('
+');
+      out.push(`<div class="table-wrap"><table>${cap}<thead><tr>${th}</tr></thead>
+<tbody>
+${tr}
+</tbody></table></div>`);
+      continue;
+    }
     if (b._type !== 'block') continue;
     if (b.listItem) {
       const t = b.listItem === 'number' ? 'ol' : 'ul';
@@ -148,7 +162,7 @@ export function renderBody(blocks = []) {
     }
   }
   closeLists(0);
-  const words = blocks.map(plain).join(' ').split(/\s+/).filter(Boolean).length;
+  const words = blocks.map((b) => (b._type === 'table' ? (b.rows ?? []).flatMap((r) => r.cells ?? []).join(' ') : plain(b))).join(' ').split(/\s+/).filter(Boolean).length;
   return { html: out.join('\n'), headings, words };
 }
 
