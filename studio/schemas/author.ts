@@ -32,13 +32,6 @@ export default defineType({
       validation: (Rule) => Rule.uri({ scheme: ['https'] }),
     }),
     defineField({
-      name: 'photo',
-      title: 'Photo',
-      type: 'image',
-      options: { hotspot: true },
-      description: 'Square head-and-shoulders photo. Without one, the initials are shown.',
-    }),
-    defineField({
       name: 'focus',
       title: 'Writes about',
       type: 'string',

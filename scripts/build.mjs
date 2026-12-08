@@ -44,7 +44,7 @@ export const CATEGORIES = {
 const QUERY = `*[_type == "post" && defined(slug.current)] | order(publishDate desc) {
   "slug": slug.current, title, description, category, publishDate, updatedDate,
   tldr, quickAnswer, body, faqs,
-  "author": author->{ _id, name, credential, linkedin, bio, focus, "photo": photo.asset->url },
+  "author": author->{ _id, name, credential, linkedin, bio, focus },
   "reviewer": reviewer->{ _id, name, credential, linkedin },
   "hero": heroImage{ alt, caption, "url": asset->url,
     "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height }
@@ -183,20 +183,13 @@ function person(role, who) {
           </div>`;
 }
 
-const initials = (name) =>
-  name.replace(/^CA\s+/i, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
-
 const LINKEDIN_ICON = '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>';
 
 // The "About the author" box. Always shown: name, credential and LinkedIn
 // carry the article's authorship even when no bio has been written yet.
 function authorCard(author, reviewer) {
-  const avatar = author.photo
-    ? `<img class="author-avatar" src="${esc(author.photo)}?w=192&h=192&fit=crop&auto=format" alt="" width="96" height="96" loading="lazy" />`
-    : `<span class="author-avatar author-avatar-initials" aria-hidden="true">${esc(initials(author.name))}</span>`;
   return `
       <aside class="author-card" aria-label="About the author">
-        ${avatar}
         <div class="author-card-body">
           <span class="author-card-label">About the author</span>
           <h3>${esc(author.name)}</h3>
@@ -212,7 +205,6 @@ const ldPerson = (who) => ({
   name: who.name,
   ...(who.credential && { description: who.credential }),
   ...(who.linkedin && { sameAs: [who.linkedin] }),
-  ...(who.photo && { image: who.photo }),
 });
 
 function articlePage(p, body, minutes, related, chrome) {
