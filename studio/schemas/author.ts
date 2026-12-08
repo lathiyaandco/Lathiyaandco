@@ -32,6 +32,21 @@ export default defineType({
       validation: (Rule) => Rule.uri({ scheme: ['https'] }),
     }),
     defineField({
+      name: 'photo',
+      title: 'Photo',
+      type: 'image',
+      options: { hotspot: true },
+      description: 'Square head-and-shoulders photo. Without one, the initials are shown.',
+    }),
+    defineField({
+      name: 'focus',
+      title: 'Writes about',
+      type: 'string',
+      description:
+        'Completes "Writes about ...", e.g. "income tax for salaried people, NRIs and residents with foreign income". Subjects only, no claims of expertise.',
+      validation: (Rule) => Rule.max(120),
+    }),
+    defineField({
       name: 'bio',
       title: 'Bio',
       type: 'text',
